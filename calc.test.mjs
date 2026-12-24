@@ -38,7 +38,7 @@ test("el umbral solo afecta a viajes sueltos", () => {
   assert.notEqual(calc(small.agreed, small.trip).change, 0);
 });
 test("explica lo que no puede calcular", () => {
-  assert.match(calc("2026-01-10", "2026-12-20").error, /aún no ha publicado/);
+  assert.match(calc("2026-01-10", "2090-01-10").error, /aún no ha publicado/);
   assert.match(calc("2026-05-10", "2026-05-01").error, /después del viaje/);
   assert.match(calc("2018-05-10", "2026-05-01").error, /desde 2019/);
   assert.match(calc("2025-10-01", null).error, /fecha del viaje/);
