@@ -4,7 +4,7 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 
 const root = path.dirname(fileURLToPath(import.meta.url)), dist = path.join(root, "dist");
-const site = { url: "https://storbaz.github.io/revision-gasoleo/", contact: "eliosnegtur@gmail.com", analytics: "deddeefc258f4f6f949fc1314d7af2d1" };
+const site = { url: "https://gasoleo.storbaz.com/", contact: "info@storbaz.com", analytics: "5cc4a79a63cc4a59b8ed8801cb92a7f7" };
 const { prices, last } = JSON.parse(await readFile(path.join(root, "data/prices.json"), "utf8"));
 const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 const num = (n, d) => n.toFixed(d).replace(".", ",");
@@ -59,10 +59,12 @@ const weekRows = recent.map((d) => {
 }).join("");
 if (recent.some((d) => prices[d][2] !== prices[d][3])) throw new Error("El precio de referencia vuelve a depender del vehículo: hay que mostrar las dos columnas");
 
+// El navegador solo deja conectar con el contador de visitas: nadie puede sacar los datos de la página.
 const shell = ({ title, head, body }) => `<!doctype html>
 <html lang="es-ES">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://static.cloudflareinsights.com; connect-src https://cloudflareinsights.com; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${esc(title)}</title>
 ${head}
@@ -72,7 +74,7 @@ ${head}
 <body>
 <header class="top wrap"><a class="brand" href="index.html">Revisión del gasóleo</a><nav aria-label="Secciones"><a href="index.html#formula">Fórmula</a><a href="index.html#precios">Precios por semana</a><a href="index.html#preguntas">Preguntas</a></nav></header>
 <main>${body}</main>
-<footer class="wrap"><p>Página independiente, sin relación con el Ministerio. Es una ayuda de cálculo, no asesoramiento jurídico. <a href="mailto:${site.contact}">${site.contact}</a></p></footer>
+<footer class="wrap"><p>Página independiente, sin relación con el Ministerio. Es una ayuda de cálculo, no asesoramiento jurídico. <a href="mailto:${site.contact}">${site.contact}</a> · <a href="https://storbaz.com/es/">Storbaz</a></p></footer>
 <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "${site.analytics}"}'></script>
 </body>
 </html>
@@ -129,4 +131,5 @@ await writeFile(path.join(dist, "sitemap.xml"), `<?xml version="1.0" encoding="U
 <url><loc>${site.url}</loc><lastmod>${last}</lastmod></url>
 </urlset>
 `);
+await writeFile(path.join(dist, "robots.txt"), `User-agent: *\nAllow: /\n\nSitemap: ${site.url}sitemap.xml\n`);
 console.log(`Construido en ${dist}`);

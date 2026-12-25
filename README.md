@@ -9,7 +9,7 @@ node build.mjs           # genera dist/
 node server.mjs          # http://localhost:4182
 ```
 
-- Los precios se actualizan solos: `.github/workflows/publicar.yml` mira de martes a sábado si el Ministerio ha publicado una semana nueva, repite las pruebas y publica la página en https://storbaz.github.io/revision-gasoleo/. Si algo falla, GitHub avisa por correo y sigue publicada la versión anterior.
+- Los precios se actualizan solos: `.github/workflows/publicar.yml` mira de martes a sábado si el Ministerio ha publicado una semana nueva, repite las pruebas y publica la página en https://gasoleo.storbaz.com/ (dominio propio puesto en los ajustes de Pages del repositorio). Si algo falla, GitHub avisa por correo y sigue publicada la versión anterior.
 - La norma depende del día del viaje. Si sale un real decreto-ley nuevo, se añade en `rules` (`assets/calc.js`) y en las tablas de `build.mjs`.
 - No se calculan las semanas sin datos en el Excel oficial. No incluye Canarias ni transporte internacional.
 - `calculado.html`, `informe.html` y `mensual.html` sirven para medir usos e interés por cada precio. Los productos de pago todavía no existen.
